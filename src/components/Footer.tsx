@@ -89,7 +89,7 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col md:flex-row items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500">
           <p>© 2025 {config.brandName}. All rights reserved.</p>
-          <p>Thiết kế & phát triển bởi bạn.</p>
+          <p>Thiết kế & phát triển bởi Quyến.</p>
         </div>
       </div>
     </footer>

@@ -5,7 +5,6 @@ import { useSearchParams } from 'next/navigation';
 import ProductCard from '@/components/ProductCard';
 import { useEffect, useMemo, useState } from 'react';
 import { Product } from '@/data/products/products';
-import { DbProduct, DbCategory } from '@/types/database';
 
 type Category = {
   id: number;
@@ -36,11 +35,10 @@ export default function ProductsPage() {
   useEffect(() => {
     const loadData = async () => {
       try {
-        // Load products
         const productsRes = await fetch('/api/admin/products');
         if (productsRes.ok) {
           const data = await productsRes.json();
-          const mapped: Product[] = data.map((row: DbProduct) => ({
+          const mapped: Product[] = data.map((row: any) => ({
             id: String(row.id),
             name: row.name,
             price: Number(row.price),
@@ -54,7 +52,6 @@ export default function ProductsPage() {
           setAllProducts(mapped);
         }
 
-        // Load categories
         const categoriesRes = await fetch('/api/categories');
         if (categoriesRes.ok) {
           const categoriesData = await categoriesRes.json();
@@ -73,92 +70,94 @@ export default function ProductsPage() {
   const filteredProducts = useMemo(() => {
     return allProducts.filter((p) => {
       const matchCategory = selectedCategory === 'all' || p.category === selectedCategory;
-      const matchPrice = p.price >= selectedPrice.min && p.price <= selectedPrice.max;
+      const matchPrice = p.price >= selectedPrice.min && (selectedPrice.max === Infinity || p.price <= selectedPrice.max);
       return matchCategory && matchPrice;
     });
   }, [allProducts, selectedCategory, selectedPrice]);
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <h1 className="text-4xl font-bold text-center text-blue-800 mb-10">
-        Sản Phẩm Cá Cảnh & Thủy Sinh
-      </h1>
+    <div className="min-h-screen bg-gray-50">
+      <div className="container mx-auto px-4 py-12 max-w-7xl">
+        <h1 className="text-4xl font-bold text-center text-blue-800 mb-12">
+          Sản Phẩm Cá Cảnh & Thủy Sinh
+        </h1>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-        {/* Sidebar Filter */}
-        <aside className="md:col-span-1">
-          <div className="bg-white rounded-xl shadow-md p-6 sticky top-24">
-            <h3 className="text-xl font-semibold mb-4">Lọc sản phẩm</h3>
+        <div className="grid grid-cols-12 gap-8">
+          {/* Sidebar Filter - 3/12 cột trên desktop */}
+          <aside className="col-span-12 lg:col-span-3">
+            <div className="bg-white rounded-2xl shadow-md p-6 sticky top-24">
+              <h3 className="text-xl font-semibold mb-6">Lọc sản phẩm</h3>
 
-            {/* Filter loại */}
-            <div className="mb-8">
-              <h4 className="font-medium mb-3">Danh mục</h4>
-              <label className="flex items-center mb-2 cursor-pointer">
-                <input
-                  type="radio"
-                  name="category"
-                  value="all"
-                  checked={selectedCategory === 'all'}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="mr-3"
-                />
-                <span>Tất cả sản phẩm</span>
-              </label>
-              {categories.map((cat) => (
-                <label key={cat.id} className="flex items-center mb-2 cursor-pointer">
+              {/* Danh mục */}
+              <div className="mb-8">
+                <h4 className="font-medium mb-4 text-gray-700">Danh mục</h4>
+                <label className="flex items-center mb-3 cursor-pointer">
                   <input
                     type="radio"
                     name="category"
-                    value={cat.slug}
-                    checked={selectedCategory === cat.slug}
+                    value="all"
+                    checked={selectedCategory === 'all'}
                     onChange={(e) => setSelectedCategory(e.target.value)}
-                    className="mr-3"
+                    className="mr-3 accent-blue-600"
                   />
-                  <span>{cat.name}</span>
+                  <span className="text-gray-700">Tất cả sản phẩm</span>
                 </label>
-              ))}
-            </div>
+                {categories.map((cat) => (
+                  <label key={cat.id} className="flex items-center mb-3 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="category"
+                      value={cat.slug}
+                      checked={selectedCategory === cat.slug}
+                      onChange={(e) => setSelectedCategory(e.target.value)}
+                      className="mr-3 accent-blue-600"
+                    />
+                    <span className="text-gray-700">{cat.name}</span>
+                  </label>
+                ))}
+              </div>
 
-            {/* Filter giá */}
-            <div>
-              <h4 className="font-medium mb-3">Khoảng giá</h4>
-              {priceRanges.map((range, idx) => (
-                <label key={idx} className="flex items-center mb-2 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="price"
-                    checked={selectedPrice.min === range.min && selectedPrice.max === range.max}
-                    onChange={() => setSelectedPrice({ min: range.min, max: range.max })}
-                    className="mr-3"
-                  />
-                  <span>{range.label}</span>
-                </label>
-              ))}
+              {/* Khoảng giá */}
+              <div>
+                <h4 className="font-medium mb-4 text-gray-700">Khoảng giá</h4>
+                {priceRanges.map((range, idx) => (
+                  <label key={idx} className="flex items-center mb-3 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="price"
+                      checked={selectedPrice.min === range.min && selectedPrice.max === range.max}
+                      onChange={() => setSelectedPrice({ min: range.min, max: range.max })}
+                      className="mr-3 accent-blue-600"
+                    />
+                    <span className="text-gray-700">{range.label}</span>
+                  </label>
+                ))}
+              </div>
             </div>
+          </aside>
+
+          {/* Product Grid - 9/12 cột trên desktop */}
+          <div className="col-span-12 lg:col-span-9">
+            {loading ? (
+              <p className="text-center text-gray-500 py-20">Đang tải sản phẩm...</p>
+            ) : (
+              <>
+                <p className="text-right text-gray-600 mb-8 text-lg">
+                  Hiển thị <strong>{filteredProducts.length}</strong> sản phẩm
+                </p>
+
+                {filteredProducts.length === 0 ? (
+                  <p className="text-center text-gray-500 py-20 text-xl">Không tìm thấy sản phẩm nào 😢</p>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    {filteredProducts.map((product) => (
+                      <ProductCard key={product.id} product={product} />
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
           </div>
-        </aside>
-
-        {/* Product Grid */}
-        <div className="md:col-span-3">
-          {loading ? (
-            <p className="text-center text-gray-500 py-12">Đang tải sản phẩm...</p>
-          ) : (
-            <>
-              <p className="text-right text-gray-600 mb-6">
-                Hiển thị {filteredProducts.length} sản phẩm
-              </p>
-
-              {filteredProducts.length === 0 ? (
-                <p className="text-center text-gray-500 py-12">Không tìm thấy sản phẩm nào 😢</p>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {filteredProducts.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                  ))}
-                </div>
-              )}
-            </>
-          )}
         </div>
       </div>
     </div>

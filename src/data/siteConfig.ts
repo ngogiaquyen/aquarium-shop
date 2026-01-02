@@ -9,6 +9,7 @@ export type SiteConfig = {
   socialYoutube?: string;
   footerAbout: string;
   footerAddress: string;
+  logo: string;
 };
 
 export const defaultSiteConfig: SiteConfig = {
@@ -23,6 +24,7 @@ export const defaultSiteConfig: SiteConfig = {
   footerAbout:
     'Chuyên cung cấp cá cảnh thủy sinh cao cấp, bể cá đẹp và phụ kiện chính hãng. Mang vẻ đẹp đại dương đến từng ngôi nhà Việt.',
   footerAddress: 'TP.HCM - Hà Nội',
+  logo: '/images/logo/logo.png',
 };
 
 

@@ -79,7 +79,7 @@ const defaultState: Omit<
 > = {
   products: [
     {
-      id: 'p-1',
+      id: '1',
       name: 'Cá Rồng Kim Long',
       price: 25000000,
       image: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=600&h=600&fit=crop&q=80',
@@ -90,21 +90,21 @@ const defaultState: Omit<
   ],
   blogs: [
     {
-      id: 'b-1',
+      id: '1',
       title: 'Cách setup bể thủy sinh tối giản',
       excerpt: 'Hướng dẫn từng bước để có bể xanh, sạch, đẹp.',
       tag: 'Care',
     },
   ],
   categories: [
-    { id: 'c-1', name: 'Cá Rồng', slug: 'ca-rong' },
-    { id: 'c-2', name: 'Cá Dĩa', slug: 'ca-dia' },
-    { id: 'c-3', name: 'Cá Koi', slug: 'ca-koi' },
-    { id: 'c-4', name: 'Cây Thủy Sinh', slug: 'cay-thuy-sinh' },
+    { id: '1', name: 'Cá Rồng', slug: 'ca-rong' },
+    { id: '2', name: 'Cá Dĩa', slug: 'ca-dia' },
+    { id: '3', name: 'Cá Koi', slug: 'ca-koi' },
+    { id: '4', name: 'Cây Thủy Sinh', slug: 'cay-thuy-sinh' },
   ],
   careGuides: [
-    { id: 'cg-1', title: 'Chăm sóc cá Rồng', body: 'Bể ≥ 200cm, pH 6.5-7.5, nhiệt 26-30°C, lọc mạnh.' },
-    { id: 'cg-2', title: 'Chăm sóc cá Dĩa', body: 'Bể 100cm, pH 6.0-7.0, nhiệt 28-30°C, thay nước đều.' },
+    { id: '1', title: 'Chăm sóc cá Rồng', body: 'Bể ≥ 200cm, pH 6.5-7.5, nhiệt 26-30°C, lọc mạnh.' },
+    { id: '2', title: 'Chăm sóc cá Dĩa', body: 'Bể 100cm, pH 6.0-7.0, nhiệt 28-30°C, thay nước đều.' },
   ],
   contact: {
     phone: '0909 123 456',
@@ -114,12 +114,12 @@ const defaultState: Omit<
     hours: 'Thứ 2 - Chủ nhật: 8:00 - 20:00',
   },
   warranty: [
-    { id: 'w-1', title: 'Bảo hành cá cảnh', body: '7 ngày đối với cá chết do vận chuyển, cung cấp video trong 24h.' },
-    { id: 'w-2', title: 'Bảo hành thiết bị', body: '12 tháng cho thiết bị điện, đổi mới hoặc sửa chữa tùy tình trạng.' },
+    { id: '1', title: 'Bảo hành cá cảnh', body: '7 ngày đối với cá chết do vận chuyển, cung cấp video trong 24h.' },
+    { id: '2', title: 'Bảo hành thiết bị', body: '12 tháng cho thiết bị điện, đổi mới hoặc sửa chữa tùy tình trạng.' },
   ],
   shipping: [
-    { id: 's-1', title: 'Vận chuyển toàn quốc', body: 'Miễn phí đơn từ 500.000đ, giao 2-5 ngày.' },
-    { id: 's-2', title: 'Đóng gói an toàn', body: 'Túi oxy, hộp cách nhiệt, tem “Hàng sống” chống sốc.' },
+    { id: '1', title: 'Vận chuyển toàn quốc', body: 'Miễn phí đơn từ 500.000đ, giao 2-5 ngày.' },
+    { id: '2', title: 'Đóng gói an toàn', body: 'Túi oxy, hộp cách nhiệt, tem “Hàng sống” chống sốc.' },
   ],
 };
 
