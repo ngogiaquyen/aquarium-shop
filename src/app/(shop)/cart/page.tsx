@@ -12,7 +12,7 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="container mx-auto px-4 py-16 text-center">
+      <div className="container mx-auto px-4 content-max-width py-16 text-center">
         <h1 className="text-4xl font-bold text-gray-800 mb-6">Giỏ hàng của bạn</h1>
         <p className="text-xl text-gray-600 mb-8">Hiện tại giỏ hàng trống 🛒</p>
         <Link
@@ -26,7 +26,7 @@ export default function CartPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="container mx-auto px-4 content-max-width py-12">
       <h1 className="text-4xl font-bold text-center text-blue-800 mb-10">Giỏ hàng của bạn</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

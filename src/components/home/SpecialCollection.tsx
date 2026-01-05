@@ -9,7 +9,7 @@ const collectionImages = [
 export default function SpecialCollection() {
   return (
     <section className="py-12 bg-gradient-to-r from-teal-600 to-blue-700 text-white">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 content-max-width">
         <h2 className="text-3xl font-bold text-center mb-10">Bộ Sưu Tập Đặc Biệt</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {collectionImages.map((img, i) => (

@@ -27,7 +27,7 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <div className="container mx-auto px-4 py-16 text-center">
+      <div className="container mx-auto px-4 content-max-width py-16 text-center">
         <h1 className="text-4xl font-bold text-gray-800 mb-6">Giỏ hàng trống</h1>
         <p className="text-xl text-gray-600 mb-8">Vui lòng thêm sản phẩm vào giỏ hàng trước khi thanh toán</p>
         <Link
@@ -107,7 +107,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="container mx-auto px-4 content-max-width py-12">
       <Link
         href="/cart"
         className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-6 transition"

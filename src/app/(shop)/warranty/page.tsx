@@ -36,7 +36,7 @@ export default function WarrantyPage() {
   }, []);
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="container mx-auto px-4 content-max-width py-12">
       <div className="text-center mb-12">
         <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-6">
           <Shield className="w-8 h-8 text-blue-600" />

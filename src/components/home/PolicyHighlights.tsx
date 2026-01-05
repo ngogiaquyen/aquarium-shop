@@ -1,38 +1,58 @@
-import { Truck, Gift, Shield, Phone } from 'lucide-react';
+import { DollarSign, Gift, Truck, Phone } from 'lucide-react';
 
 export default function PolicyHighlights() {
+  const policies = [
+    {
+      icon: DollarSign,
+      title: 'Money Return',
+      desc: 'Back guarantee under 7 days.',
+      bg: 'bg-orange-50',
+      iconColor: 'text-orange-600',
+    },
+    {
+      icon: Gift,
+      title: 'Member Discount',
+      desc: 'On every order over $2000',
+      bg: 'bg-blue-100',
+      iconColor: 'text-blue-600',
+    },
+    {
+      icon: Truck,
+      title: 'Home Delivery',
+      desc: 'Free delivery to your home',
+      bg: 'bg-teal-100',
+      iconColor: 'text-teal-600',
+    },
+    {
+      icon: Phone,
+      title: '24/7 Support',
+      desc: 'Dedicated support in 24hrs',
+      bg: 'bg-pink-50',
+      iconColor: 'text-pink-600',
+    },
+  ];
+
   return (
-    <section className="bg-white py-8 border-y border-gray-200">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div className="flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-3">
-              <Truck className="w-8 h-8 text-blue-600" />
+    <section className="bg-gray-50 py-8">
+      <div className="container mx-auto px-4 content-max-width">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {policies.map((policy, index) => (
+            <div
+              key={index}
+              className={`flex items-center gap-4 px-6 py-4 rounded-2xl ${policy.bg} shadow-sm`}
+            >
+              {/* Icon trong vòng tròn trắng */}
+              <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center flex-shrink-0 shadow-md">
+                <policy.icon className={`w-6 h-6 ${policy.iconColor}`} />
+              </div>
+
+              {/* Text */}
+              <div>
+                <p className="font-semibold text-gray-800">{policy.title}</p>
+                <p className="text-sm text-gray-600 mt-0.5">{policy.desc}</p>
+              </div>
             </div>
-            <p className="font-semibold text-gray-900">Vận chuyển toàn quốc</p>
-            <p className="text-sm text-gray-600">Vận chuyển nhanh chóng</p>
-          </div>
-          <div className="flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-3">
-              <Gift className="w-8 h-8 text-blue-600" />
-            </div>
-            <p className="font-semibold text-gray-900">Ưu đãi hấp dẫn</p>
-            <p className="text-sm text-gray-600">Nhiều ưu đãi khuyến mãi hot</p>
-          </div>
-          <div className="flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-3">
-              <Shield className="w-8 h-8 text-blue-600" />
-            </div>
-            <p className="font-semibold text-gray-900">Bảo đảm chất lượng</p>
-            <p className="text-sm text-gray-600">Sản phẩm đã được kiểm định</p>
-          </div>
-          <div className="flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-3">
-              <Phone className="w-8 h-8 text-blue-600" />
-            </div>
-            <p className="font-semibold text-gray-900">Hotline: 0822221992</p>
-            <p className="text-sm text-gray-600">Vui lòng gọi hotline để hỗ trợ</p>
-          </div>
+          ))}
         </div>
       </div>
     </section>

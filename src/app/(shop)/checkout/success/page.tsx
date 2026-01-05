@@ -44,7 +44,7 @@ function SuccessContent() {
 
   if (!orderData) {
     return (
-      <div className="container mx-auto px-4 py-16 text-center">
+      <div className="container mx-auto px-4 content-max-width py-16 text-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
         <p className="mt-4 text-gray-600">Đang tải thông tin đơn hàng...</p>
       </div>
@@ -52,7 +52,7 @@ function SuccessContent() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-16">
+    <div className="container mx-auto px-4 content-max-width py-16">
       <div className="max-w-2xl mx-auto text-center">
         {/* Success Icon */}
         <div className="mb-8 flex justify-center">
@@ -182,7 +182,7 @@ function SuccessContent() {
 export default function CheckoutSuccessPage() {
   return (
     <Suspense fallback={
-      <div className="container mx-auto px-4 py-16 text-center">
+      <div className="container mx-auto px-4 content-max-width py-16 text-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
         <p className="mt-4 text-gray-600">Đang tải...</p>
       </div>

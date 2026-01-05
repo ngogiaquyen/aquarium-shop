@@ -5,11 +5,13 @@ import HeroBanner from '@/components/home/HeroBanner';
 import PolicyHighlights from '@/components/home/PolicyHighlights';
 import CategoryGrid from '@/components/home/CategoryGrid';
 import HotProductsSection from '@/components/home/HotProductsSection';
-import SpecialCollection from '@/components/home/SpecialCollection';
+import DealOfTheDaySection from '@/components/home/DealOfTheDaySection';
 import AllProductsSection from '@/components/home/AllProductsSection';
 import { Product } from '@/data/products/products';
 import { DbCategory } from '@/types/database';
 import { useSiteConfig } from '@/app/store/siteConfigStore';
+import PromotionBanners from '@/components/home/PromotionBanners';
+import SpecialHotDealSection from '@/components/home/SpecialHotDealSection';
 
 type Category = { id: number; name: string; slug: string };
 
@@ -58,9 +60,12 @@ export default function HomePage() {
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       <HeroBanner brandName={config.brandName} brandTagline={config.brandTagline} />
       <PolicyHighlights />
-      <CategoryGrid categories={categories} loading={loading} />
       <HotProductsSection products={allProducts} />
-      <SpecialCollection />
+      <CategoryGrid categories={categories} loading={loading} />
+      {/* <SpecialCollection /> */}
+      <DealOfTheDaySection  products={allProducts} />
+      <SpecialHotDealSection specialProducts={allProducts.slice(0, 3)} hotDealProducts={allProducts.slice(0, 7)} />
+      <PromotionBanners />
       <AllProductsSection products={allProducts} categories={categories} loading={loading} />
     </div>
   );

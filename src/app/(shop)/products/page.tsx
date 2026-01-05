@@ -77,7 +77,7 @@ export default function ProductsPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto px-4 py-12 max-w-7xl">
+      <div className="container mx-auto px-4 content-max-width py-12 content-max-width">
         <h1 className="text-4xl font-bold text-center text-blue-800 mb-12">
           Sản Phẩm Cá Cảnh & Thủy Sinh
         </h1>

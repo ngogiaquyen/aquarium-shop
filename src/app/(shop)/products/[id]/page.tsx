@@ -81,7 +81,7 @@ export default function ProductDetailPage() {
 
   if (loading || !product) {
     return (
-      <div className="container mx-auto px-4 py-16 text-center">
+      <div className="container mx-auto px-4 content-max-width py-16 text-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto" />
         <p className="mt-4 text-gray-600">Đang tải sản phẩm...</p>
       </div>
@@ -89,7 +89,7 @@ export default function ProductDetailPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="container mx-auto px-4 content-max-width py-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         {/* Gallery */}
         <div>

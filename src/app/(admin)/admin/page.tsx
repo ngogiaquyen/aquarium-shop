@@ -1050,7 +1050,7 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 content-max-width py-8">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold text-slate-900">Trang Quản Trị</h1>
           <ActionButton onClick={handleLogout} variant="secondary" icon={<LogOut className="h-4 w-4" />}>
